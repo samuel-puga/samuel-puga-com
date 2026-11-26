@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contactos y Agenda — José Samuel Puga Beltrán</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  /* Tema: mismas variables que el resto del sitio, aplicadas sobre Bootstrap */
+  :root{
+    --ink:#101828; --muted:#4a5568; --dim:#667085; --soft:#f5f7fb; --line:#e4e8f0;
+    --accent:#2336d9; --accent-hover:#1a29b3; --accent-soft:#eceefd; --accent-line:#c7cdf5;
+    --bs-body-font-family:'Figtree',system-ui,sans-serif; --bs-body-color:var(--ink); --bs-body-bg:#fff;
+    --bs-border-color:var(--line); --bs-primary:#2336d9; --bs-primary-rgb:35,54,217; --bs-link-color:var(--accent);
+  }
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{-webkit-font-smoothing:antialiased;line-height:1.6}
+  h1,h2,h3,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+  :focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+  @media(max-width:575.98px){.wrap{padding:0 20px}}
+
+  /* Header (igual al de la página principal) */
+  .site-header{background:rgba(255,255,255,.9);backdrop-filter:blur(12px);z-index:20}
+  .brand{font-weight:800;font-size:18px;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--accent)}
+  .site-nav{overflow-x:auto;scrollbar-width:none;gap:4px}
+  .site-nav::-webkit-scrollbar{display:none}
+  .site-nav .nav-link{white-space:nowrap;border-radius:999px;padding:9px 14px;font-size:14.5px;font-weight:500;color:var(--muted);transition:background .15s,color .15s}
+  .site-nav .nav-link:hover{background:var(--soft);color:var(--ink)}
+  .site-nav .nav-link.active{background:var(--accent-soft);color:var(--accent)}
+  .btn-cv{white-space:nowrap;margin-left:6px;border-radius:999px;padding:9px 14px;font-size:14.5px;font-weight:500;background:var(--ink);color:#fff;text-decoration:none;transition:background .15s}
+  .btn-cv:hover{background:var(--accent);color:#fff}
+
+  /* Títulos y paneles */
+  .page-title{font-weight:700;font-size:clamp(30px,4.4vw,44px);letter-spacing:-.025em;line-height:1.1}
+  .back{display:inline-flex;gap:8px;font-size:14.5px;font-weight:500;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--accent)}
+  .panel{border:1px solid var(--line);border-radius:24px;padding:28px;background:#fff}
+  @media(max-width:575.98px){.panel{padding:22px}}
+  .panel-title{font-size:21px;font-weight:700;letter-spacing:-.015em;margin-bottom:20px}
+
+  /* Pestañas de la aplicación */
+  .app-tabs{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .app-tabs::-webkit-scrollbar{display:none}
+  .app-tabs .nav-link{white-space:nowrap;border-radius:999px;padding:10px 20px;font-weight:600;font-size:15px;color:var(--muted)}
+  .app-tabs .nav-link:hover{color:var(--ink)}
+  .app-tabs .nav-link.active{background:var(--accent);color:#fff}
+
+  /* Formularios y botones */
+  .form-label{font-weight:600;font-size:15px;margin-bottom:6px}
+  .form-control,.form-select{border:1.5px solid var(--line);border-radius:12px;padding:.7rem .95rem}
+  .form-control:hover,.form-select:hover{border-color:#c4cad8}
+  .form-control:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .form-control.is-invalid:focus,.form-select.is-invalid:focus{box-shadow:0 0 0 4px rgba(220,53,69,.15)}
+  .btn{border-radius:12px;font-weight:600;padding:.75rem 1.5rem}
+  .btn-primary{--bs-btn-bg:var(--accent);--bs-btn-border-color:var(--accent);--bs-btn-hover-bg:var(--accent-hover);--bs-btn-hover-border-color:var(--accent-hover);--bs-btn-active-bg:var(--accent-hover);--bs-btn-active-border-color:var(--accent-hover);--bs-btn-focus-shadow-rgb:35,54,217}
+  .btn-ghost{--bs-btn-color:var(--ink);--bs-btn-border-color:var(--line);--bs-btn-hover-bg:var(--soft);--bs-btn-hover-border-color:var(--ink);--bs-btn-hover-color:var(--ink);--bs-btn-active-bg:var(--soft);--bs-btn-active-color:var(--ink);border-width:1.5px}
+
+  /* Tablas de resultados */
+  .results{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
+  .results .table{margin:0}
+  .results thead th{background:var(--soft);color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .results tbody td{padding:14px 20px;vertical-align:middle}
+  .results-head{padding:16px 20px;border-bottom:1px solid var(--line);font-weight:600}
+  .empty{border:1px dashed var(--accent-line);background:var(--accent-soft);border-radius:16px;padding:18px 20px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);background:var(--soft)}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<header class="site-header sticky-top border-bottom">
+  <div class="wrap d-flex align-items-center justify-content-between gap-3 py-2">
+    <a class="brand d-none d-sm-block" href="index.html#inicio">Samuel Puga<span>.</span></a>
+    <nav class="nav site-nav flex-nowrap align-items-center" aria-label="Principal">
+      <a class="nav-link" href="index.html#experiencia">Experiencia</a>
+      <a class="nav-link" href="index.html#habilidades">Habilidades</a>
+      <a class="nav-link" href="index.html#proyectos">Proyectos</a>
+      <a class="nav-link active" aria-current="page" href="index.html#pruebas">Pruebas</a>
+      <a class="nav-link" href="index.html#educacion">Educación</a>
+      <a class="nav-link" href="index.html#contacto">Contacto</a>
+      <a class="btn-cv" href="/CV-Samuel-Puga.pdf" target="_blank" rel="noopener">Descargar CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap pt-4 pt-sm-5 pb-5">
+  <a class="back mb-4" href="index.html#pruebas"><span aria-hidden="true">←</span> Proyectos de pruebas</a>
+
+
+  <ul class="nav app-tabs mb-4" role="tablist">
+    <li class="nav-item" role="presentation"><button class="nav-link active" id="btn-tab-contactos" data-bs-toggle="pill" data-bs-target="#tab-contactos" type="button" role="tab">Contactos</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="btn-tab-agenda" data-bs-toggle="pill" data-bs-target="#tab-agenda" type="button" role="tab">Agenda</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-buscar-contactos" type="button" role="tab">Búsqueda de contactos</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-buscar-eventos" type="button" role="tab">Búsqueda de eventos</button></li>
+  </ul>
+
+  <div class="tab-content">
+
+    <!-- CONTACTOS -->
+    <div class="tab-pane fade show active" id="tab-contactos" role="tabpanel" tabindex="0">
+      <form id="form-contacto" novalidate class="row g-4">
+        <div class="col-lg-6"><div class="panel h-100">
+          <h2 class="panel-title">Datos personales</h2>
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="nombre">Nombre</label><input class="form-control" id="nombre" type="text"><div class="invalid-feedback" id="error-nombre"></div></div>
+            <div class="col-12"><label class="form-label" for="domicilio">Domicilio</label><input class="form-control" id="domicilio" type="text"><div class="invalid-feedback" id="error-domicilio"></div></div>
+            <div class="col-sm-6"><label class="form-label" for="telefono">Teléfono</label><input class="form-control" id="telefono" type="tel"><div class="invalid-feedback" id="error-telefono"></div></div>
+            <div class="col-sm-6"><label class="form-label" for="celular">Celular</label><input class="form-control" id="celular" type="tel"><div class="invalid-feedback" id="error-celular"></div></div>
+            <div class="col-sm-6"><label class="form-label" for="sexo">Sexo</label>
+              <select class="form-select" id="sexo"><option value="">Selecciona…</option><option>Masculino</option><option>Femenino</option></select>
+              <div class="invalid-feedback" id="error-sexo"></div></div>
+            <div class="col-sm-6"><label class="form-label" for="nacimiento">Fecha de nacimiento</label><input class="form-control" id="nacimiento" type="date"><div class="invalid-feedback" id="error-nacimiento"></div></div>
+          </div>
+        </div></div>
+        <div class="col-lg-6"><div class="panel h-100">
+          <h2 class="panel-title">Datos laborales</h2>
+          <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="empresa">Nombre de la empresa</label><input class="form-control" id="empresa" type="text"><div class="invalid-feedback" id="error-empresa"></div></div>
+            <div class="col-12"><label class="form-label" for="puesto">Puesto</label><input class="form-control" id="puesto" type="text"><div class="invalid-feedback" id="error-puesto"></div></div>
+            <div class="col-12"><label class="form-label" for="domicilioTrabajo">Domicilio</label><input class="form-control" id="domicilioTrabajo" type="text"><div class="invalid-feedback" id="error-domicilioTrabajo"></div></div>
+            <div class="col-sm-6"><label class="form-label" for="telefonoTrabajo">Teléfono</label><input class="form-control" id="telefonoTrabajo" type="tel"><div class="invalid-feedback" id="error-telefonoTrabajo"></div></div>
+            <div class="col-sm-6"><label class="form-label" for="extension">Extensión</label><input class="form-control" id="extension" type="text"><div class="invalid-feedback" id="error-extension"></div></div>
+            <div class="col-12"><label class="form-label" for="correo">Correo electrónico</label><input class="form-control" id="correo" type="email"><div class="invalid-feedback" id="error-correo"></div></div>
+          </div>
+        </div></div>
+        <div class="col-12 d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn btn-ghost" id="btn-nuevo-contacto">Nuevo</button>
+          <button type="submit" class="btn btn-primary">Guardar contacto</button>
+          <div id="mensaje-contacto" class="ms-sm-2" role="status"></div>
+        </div>
+      </form>
+    </div>
+
+    <!-- AGENDA -->
+    <div class="tab-pane fade" id="tab-agenda" role="tabpanel" tabindex="0">
+      <div class="row"><div class="col-lg-8 col-xl-7">
+        <div class="panel">
+          <h2 class="panel-title">Agendar evento</h2>
+          <div id="aviso-sin-contactos" class="empty mb-3 d-none">Aún no hay contactos. <button type="button" class="btn btn-link p-0 align-baseline fw-semibold" id="btn-ir-contactos">Registra el primero</button> para poder agendar eventos.</div>
+          <form id="form-agenda" novalidate>
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="contacto">Contacto</label>
+                <select class="form-select" id="contacto"><option value="">Selecciona…</option></select>
+                <div class="invalid-feedback" id="error-contacto"></div></div>
+              <div class="col-4"><label class="form-label" for="dia">Día</label><input class="form-control" id="dia" type="number" min="1" max="31"><div class="invalid-feedback" id="error-dia"></div></div>
+              <div class="col-4"><label class="form-label" for="mes">Mes</label><input class="form-control" id="mes" type="number" min="1" max="12"><div class="invalid-feedback" id="error-mes"></div></div>
+              <div class="col-4"><label class="form-label" for="anio">Año</label><input class="form-control" id="anio" type="number" min="1900" max="2100"><div class="invalid-feedback" id="error-anio"></div></div>
+              <div class="col-sm-6"><label class="form-label" for="hora">Hora</label><input class="form-control" id="hora" type="time"><div class="invalid-feedback" id="error-hora"></div></div>
+              <div class="col-sm-6"><label class="form-label" for="lugar">Lugar</label><input class="form-control" id="lugar" type="text"><div class="invalid-feedback" id="error-lugar"></div></div>
+              <div class="col-12"><label class="form-label" for="nota">Nota</label><textarea class="form-control" id="nota" rows="2"></textarea><div class="invalid-feedback" id="error-nota"></div></div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+              <button type="button" class="btn btn-ghost" id="btn-nuevo-evento">Nuevo</button>
+              <button type="submit" class="btn btn-primary">Guardar evento</button>
+              <div id="mensaje-evento" class="ms-sm-2" role="status"></div>
+            </div>
+          </form>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- BÚSQUEDA DE CONTACTOS -->
+    <div class="tab-pane fade" id="tab-buscar-contactos" role="tabpanel" tabindex="0">
+      <div class="row"><div class="col-lg-8 col-xl-7">
+        <div class="panel">
+          <h2 class="panel-title">Buscar contactos</h2>
+          <form id="form-bcontacto" novalidate>
+            <label class="form-label" for="bNombre">Nombre</label>
+            <input class="form-control" id="bNombre" type="text">
+            <div class="invalid-feedback" id="error-bNombre"></div>
+            <button type="submit" class="btn btn-primary mt-4">Buscar</button>
+          </form>
+        </div>
+      </div></div>
+      <div id="resultado-contactos" class="mt-4" aria-live="polite"></div>
+    </div>
+
+    <!-- BÚSQUEDA DE EVENTOS -->
+    <div class="tab-pane fade" id="tab-buscar-eventos" role="tabpanel" tabindex="0">
+      <div class="row"><div class="col-lg-8 col-xl-7">
+        <div class="panel">
+          <h2 class="panel-title">Buscar eventos por fecha</h2>
+          <form id="form-bevento" novalidate>
+            <div class="row g-3">
+              <div class="col-4"><label class="form-label" for="bDia">Día</label><input class="form-control" id="bDia" type="number" min="1" max="31"><div class="invalid-feedback" id="error-bDia"></div></div>
+              <div class="col-4"><label class="form-label" for="bMes">Mes</label><input class="form-control" id="bMes" type="number" min="1" max="12"><div class="invalid-feedback" id="error-bMes"></div></div>
+              <div class="col-4"><label class="form-label" for="bAnio">Año</label><input class="form-control" id="bAnio" type="number" min="1900" max="2100"><div class="invalid-feedback" id="error-bAnio"></div></div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-4">Buscar</button>
+          </form>
+        </div>
+      </div></div>
+      <div id="resultado-eventos" class="mt-4" aria-live="polite"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap d-flex flex-wrap justify-content-between gap-2 py-4 small text-secondary">
+    <span>© 2026 José Samuel Puga Beltrán</span>
+    <a class="text-secondary text-decoration-none" href="index.html#contacto">Contacto</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ================== Funciones generales ==================
+
+// Regresa el texto de un campo sin espacios al inicio ni al final
+function valor(id) {
+  return document.getElementById(id).value.trim();
+}
+
+// Cambia los caracteres especiales para que no se rompa el HTML
+function escapar(texto) {
+  texto = String(texto);
+  texto = texto.replace(/&/g, '&amp;');
+  texto = texto.replace(/</g, '&lt;');
+  texto = texto.replace(/>/g, '&gt;');
+  texto = texto.replace(/"/g, '&quot;');
+  return texto;
+}
+
+function mostrarError(id, mensaje) {
+  document.getElementById(id).classList.add('is-invalid');
+  document.getElementById('error-' + id).textContent = mensaje;
+}
+
+// Quita el rojo de los campos de un formulario
+function limpiarErrores(idFormulario) {
+  var campos = document.querySelectorAll('#' + idFormulario + ' .is-invalid');
+  for (var i = 0; i < campos.length; i++) {
+    campos[i].classList.remove('is-invalid');
+  }
+}
+
+function esValido(id) {
+  return !document.getElementById(id).classList.contains('is-invalid');
+}
+
+// Valida que el campo no esté vacío
+function obligatorio(id) {
+  if (valor(id) == '') {
+    mostrarError(id, 'Este campo es obligatorio.');
+    return false;
+  }
+  return true;
+}
+
+// Valida que sea un número entre min y max
+function numeroObligatorio(id, min, max) {
+  if (!obligatorio(id)) {
+    return false;
+  }
+  var numero = Number(valor(id));
+  if (!Number.isInteger(numero) || numero < min || numero > max) {
+    mostrarError(id, 'Debe ser un número entre ' + min + ' y ' + max + '.');
+    return false;
+  }
+  return true;
+}
+
+function telefonoValido(texto) {
+  var numero = texto.replace(/[\s()-]/g, '');
+  return /^\d{7,15}$/.test(numero);
+}
+
+// Revisa que la fecha exista (por ejemplo, que no sea 31 de febrero)
+function fechaExiste(dia, mes, anio) {
+  var fecha = new Date(anio, mes - 1, dia);
+  return fecha.getDate() == dia && fecha.getMonth() == mes - 1;
+}
+
+// Valida día, mes y año (se usa en la agenda y en la búsqueda de eventos)
+function validarFecha(idDia, idMes, idAnio) {
+  var diaOk = numeroObligatorio(idDia, 1, 31);
+  var mesOk = numeroObligatorio(idMes, 1, 12);
+  var anioOk = numeroObligatorio(idAnio, 1900, 2100);
+  if (diaOk && mesOk && anioOk) {
+    if (!fechaExiste(valor(idDia), valor(idMes), valor(idAnio))) {
+      mostrarError(idDia, 'La fecha no existe en el calendario.');
+      return false;
+    }
+  }
+  return diaOk && mesOk && anioOk;
+}
+
+// Muestra un mensaje de éxito o error y lo quita a los 3 segundos
+function mostrarMensaje(idCaja, texto, tipo) {
+  var caja = document.getElementById(idCaja);
+  caja.innerHTML = '<span class="badge text-bg-' + tipo + ' fs-6 py-2 px-3 rounded-pill">' + escapar(texto) + '</span>';
+  setTimeout(function () {
+    caja.innerHTML = '';
+  }, 3000);
+}
+
+// Hace la petición a api.php (que guarda y consulta en MySQL)
+// callback(error, datos): si error trae texto, algo salió mal
+function llamarApi(accion, metodo, datos, callback) {
+  var url = 'api.php?a=' + accion;
+  var opciones = { method: metodo };
+
+  if (metodo == 'POST') {
+    opciones.headers = { 'Content-Type': 'application/json' };
+    opciones.body = JSON.stringify(datos);
+  } else {
+    for (var clave in datos) {
+      url = url + '&' + clave + '=' + encodeURIComponent(datos[clave]);
+    }
+  }
+
+  fetch(url, opciones)
+    .then(function (respuesta) {
+      return respuesta.json();
+    })
+    .then(function (json) {
+      if (json.error) {
+        callback(json.error, null);
+      } else {
+        callback(null, json);
+      }
+    })
+    .catch(function () {
+      callback('No se pudo conectar con el servidor.', null);
+    });
+}
+
+// Arma una tabla HTML con los resultados
+function armarTabla(titulo, encabezados, filas) {
+  if (filas.length == 0) {
+    return '<div class="empty">No se encontraron resultados para esta búsqueda.</div>';
+  }
+  var html = '<div class="results"><div class="results-head">' + titulo + ': ' + filas.length + ' resultado(s)</div>';
+  html += '<div class="table-responsive"><table class="table table-hover"><thead><tr>';
+  for (var i = 0; i < encabezados.length; i++) {
+    html += '<th scope="col">' + encabezados[i] + '</th>';
+  }
+  html += '</tr></thead><tbody>';
+  for (var f = 0; f < filas.length; f++) {
+    html += '<tr>';
+    for (var c = 0; c < filas[f].length; c++) {
+      html += '<td>' + escapar(filas[f][c]) + '</td>';
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table></div></div>';
+  return html;
+}
+
+
+// ================== Contactos ==================
+
+function validarContacto() {
+  limpiarErrores('form-contacto');
+  var ok = true;
+
+  // Todos los campos son obligatorios
+  var campos = ['nombre', 'domicilio', 'telefono', 'celular', 'sexo', 'nacimiento',
+                'empresa', 'puesto', 'domicilioTrabajo', 'telefonoTrabajo', 'extension', 'correo'];
+  for (var i = 0; i < campos.length; i++) {
+    if (!obligatorio(campos[i])) {
+      ok = false;
+    }
+  }
+
+  // Formatos (solo si el campo no está vacío)
+  if (esValido('telefono') && !telefonoValido(valor('telefono'))) {
+    mostrarError('telefono', 'Escribe un teléfono válido (7 a 15 dígitos).');
+    ok = false;
+  }
+  if (esValido('celular') && !telefonoValido(valor('celular'))) {
+    mostrarError('celular', 'Escribe un celular válido (7 a 15 dígitos).');
+    ok = false;
+  }
+  if (esValido('telefonoTrabajo') && !telefonoValido(valor('telefonoTrabajo'))) {
+    mostrarError('telefonoTrabajo', 'Escribe un teléfono válido (7 a 15 dígitos).');
+    ok = false;
+  }
+  if (esValido('extension') && !/^\d{1,6}$/.test(valor('extension'))) {
+    mostrarError('extension', 'Solo números (máximo 6 dígitos).');
+    ok = false;
+  }
+  if (esValido('correo') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor('correo'))) {
+    mostrarError('correo', 'Escribe un correo válido.');
+    ok = false;
+  }
+  if (esValido('nacimiento')) {
+    var hoy = new Date().toLocaleDateString('en-CA');
+    if (valor('nacimiento') < '1900-01-01' || valor('nacimiento') > hoy) {
+      mostrarError('nacimiento', 'Escribe una fecha de nacimiento válida.');
+      ok = false;
+    }
+  }
+
+  return ok;
+}
+
+function guardarContacto(evento) {
+  evento.preventDefault();
+  if (!validarContacto()) {
+    return;
+  }
+
+  var datos = {
+    nombre: valor('nombre'),
+    domicilio: valor('domicilio'),
+    telefono: valor('telefono'),
+    celular: valor('celular'),
+    sexo: valor('sexo'),
+    nacimiento: valor('nacimiento'),
+    empresa: valor('empresa'),
+    puesto: valor('puesto'),
+    domicilioL: valor('domicilioTrabajo'),
+    telefonoL: valor('telefonoTrabajo'),
+    extension: valor('extension'),
+    correo: valor('correo')
+  };
+
+  llamarApi('contacto', 'POST', datos, function (error) {
+    if (error) {
+      mostrarMensaje('mensaje-contacto', error, 'danger');
+      return;
+    }
+    document.getElementById('form-contacto').reset();
+    mostrarMensaje('mensaje-contacto', 'Contacto guardado', 'success');
+  });
+}
+
+function nuevoContacto() {
+  document.getElementById('form-contacto').reset();
+  limpiarErrores('form-contacto');
+}
+
+
+// ================== Agenda ==================
+
+// Llena la lista de contactos con los que hay en la base de datos
+function cargarContactos() {
+  llamarApi('contactos', 'GET', {}, function (error, lista) {
+    if (error) {
+      mostrarMensaje('mensaje-evento', 'No se pudo cargar la lista de contactos', 'danger');
+      return;
+    }
+    var html = '<option value="">Selecciona…</option>';
+    for (var i = 0; i < lista.length; i++) {
+      html += '<option value="' + lista[i].id + '">' + escapar(lista[i].nombre) + '</option>';
+    }
+    document.getElementById('contacto').innerHTML = html;
+
+    if (lista.length == 0) {
+      document.getElementById('aviso-sin-contactos').classList.remove('d-none');
+    } else {
+      document.getElementById('aviso-sin-contactos').classList.add('d-none');
+    }
+  });
+}
+
+function validarEvento() {
+  limpiarErrores('form-agenda');
+  var ok = true;
+
+  if (!obligatorio('contacto')) ok = false;
+  if (!validarFecha('dia', 'mes', 'anio')) ok = false;
+  if (!obligatorio('hora')) ok = false;
+  if (!obligatorio('lugar')) ok = false;
+  if (!obligatorio('nota')) ok = false;
+
+  return ok;
+}
+
+function guardarEvento(evento) {
+  evento.preventDefault();
+  if (!validarEvento()) {
+    return;
+  }
+
+  var datos = {
+    contacto: valor('contacto'),
+    dia: valor('dia'),
+    mes: valor('mes'),
+    anio: valor('anio'),
+    hora: valor('hora'),
+    lugar: valor('lugar'),
+    nota: valor('nota')
+  };
+
+  llamarApi('evento', 'POST', datos, function (error) {
+    if (error) {
+      mostrarMensaje('mensaje-evento', error, 'danger');
+      return;
+    }
+    document.getElementById('form-agenda').reset();
+    mostrarMensaje('mensaje-evento', 'Evento guardado', 'success');
+  });
+}
+
+function nuevoEvento() {
+  document.getElementById('form-agenda').reset();
+  limpiarErrores('form-agenda');
+}
+
+
+// ================== Búsquedas ==================
+
+function buscarContactos(evento) {
+  evento.preventDefault();
+  limpiarErrores('form-bcontacto');
+  if (!obligatorio('bNombre')) {
+    return;
+  }
+
+  llamarApi('buscar_contactos', 'GET', { nombre: valor('bNombre') }, function (error, lista) {
+    var caja = document.getElementById('resultado-contactos');
+    if (error) {
+      caja.innerHTML = '<div class="empty">' + escapar(error) + '</div>';
+      return;
+    }
+    var filas = [];
+    for (var i = 0; i < lista.length; i++) {
+      filas.push([lista[i].nombre, lista[i].empresa, lista[i].telefono_trabajo, lista[i].extension, lista[i].correo]);
+    }
+    caja.innerHTML = armarTabla('Contactos', ['Nombre', 'Empresa', 'Teléfono de trabajo', 'Extensión', 'Correo electrónico'], filas);
+  });
+}
+
+function buscarEventos(evento) {
+  evento.preventDefault();
+  limpiarErrores('form-bevento');
+  if (!validarFecha('bDia', 'bMes', 'bAnio')) {
+    return;
+  }
+
+  var datos = { dia: valor('bDia'), mes: valor('bMes'), anio: valor('bAnio') };
+  llamarApi('buscar_eventos', 'GET', datos, function (error, lista) {
+    var caja = document.getElementById('resultado-eventos');
+    if (error) {
+      caja.innerHTML = '<div class="empty">' + escapar(error) + '</div>';
+      return;
+    }
+    var filas = [];
+    for (var i = 0; i < lista.length; i++) {
+      filas.push([lista[i].dia, lista[i].mes, lista[i].anio, lista[i].hora, lista[i].lugar, lista[i].nota]);
+    }
+    caja.innerHTML = armarTabla('Eventos', ['Día', 'Mes', 'Año', 'Hora', 'Lugar', 'Nota'], filas);
+  });
+}
+
+
+// ================== Eventos de la página ==================
+
+document.getElementById('form-contacto').addEventListener('submit', guardarContacto);
+document.getElementById('btn-nuevo-contacto').addEventListener('click', nuevoContacto);
+
+document.getElementById('form-agenda').addEventListener('submit', guardarEvento);
+document.getElementById('btn-nuevo-evento').addEventListener('click', nuevoEvento);
+
+document.getElementById('form-bcontacto').addEventListener('submit', buscarContactos);
+document.getElementById('form-bevento').addEventListener('submit', buscarEventos);
+
+// Cada vez que se abre la pestaña Agenda se actualiza la lista de contactos
+document.getElementById('btn-tab-agenda').addEventListener('shown.bs.tab', cargarContactos);
+
+// El botón "Registra el primero" abre la pestaña de contactos
+document.getElementById('btn-ir-contactos').addEventListener('click', function () {
+  bootstrap.Tab.getOrCreateInstance(document.getElementById('btn-tab-contactos')).show();
+});
+
+// Al escribir en un campo se le quita el rojo
+document.addEventListener('input', function (e) {
+  e.target.classList.remove('is-invalid');
+});
+
+cargarContactos();
+</script>
+</body>
+</html>
